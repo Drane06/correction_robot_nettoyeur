@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corrigé – Technologie : Nettoyeur des mers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --step0: #64748b;
+      --step1: #0ea5e9;
+      --step2: #8b5cf6;
+      --step3: #10b981;
+      --step4: #f59e0b;
+      --step5: #ef4444;
+      --step6: #ec4899;
+      --bonus: #6366f1;
+      --bg-cream: #F8F6F1;
+      --text-dark: #1e293b;
+      --code-bg: #1e293b;
+      --code-text: #e2e8f0;
+      --shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg-cream); color: var(--text-dark); line-height: 1.6; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+    /* HEADER */
+    header {
+      text-align: center; margin-bottom: 2.5rem; padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, #fff 0%, #e8f4fd 100%);
+      border-radius: 20px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    header::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px;
+      background: linear-gradient(90deg, var(--step1), var(--step2), var(--step3), var(--step4), var(--step5), var(--bonus));
+    }
+    .title-wrapper { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+    .title-badge { font-family: 'Quicksand', sans-serif; font-size: 2rem; font-weight: 800; padding: 0.3rem 0.9rem; border-radius: 8px; color: white; background: linear-gradient(135deg, var(--step1), var(--step3)); animation: popIn 0.5s ease-out backwards; }
+    .title-text { font-family: 'Quicksand', sans-serif; font-size: 1.7rem; font-weight: 700; color: var(--text-dark); animation: popIn 0.5s ease-out 0.15s backwards; }
+    @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .subtitle { font-size: 1.05rem; color: #64748b; font-weight: 500; }
+    .parcours-overview { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.2rem; justify-content: center; }
+    .parcours-step { display: flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.8rem; border-radius: 20px; font-size: 0.8rem; font-weight: 700; color: white; }
+
+    /* INTRO */
+    .intro-box { background: linear-gradient(135deg, #ffffff, #f8f9fa); border-left: 5px solid var(--step1); border-radius: 12px; padding: 1.8rem; margin-bottom: 2rem; box-shadow: var(--shadow); }
+    .intro-box h2 { font-family: 'Quicksand', sans-serif; font-size: 1.2rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem; }
+    .intro-box p { font-size: 0.95rem; color: #444; margin-bottom: 0.7rem; }
+    .intro-box p:last-child { margin-bottom: 0; }
+
+    /* TILES */
+    .tile { margin-bottom: 1rem; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .tile:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .tile-header { padding: 1.2rem 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: space-between; color: white; font-weight: 700; font-size: 1.05rem; transition: filter 0.2s; }
+    .tile-header:hover { filter: brightness(1.07); }
+    .tile-header .title-group { display: flex; align-items: center; flex: 1; gap: 0.5rem; }
+    .tile-header .step-num { font-family: 'Fira Code', monospace; font-size: 0.75rem; background: rgba(255,255,255,0.25); padding: 0.15rem 0.5rem; border-radius: 10px; }
+    .tile-header .arrow { font-size: 1.1rem; transition: transform 0.3s; }
+    .tile.open .tile-header .arrow { transform: rotate(180deg); }
+    .tile-content { background: white; max-height: 0; overflow: hidden; transition: max-height 0.45s ease; }
+    .tile.open .tile-content { max-height: 10000px; }
+    .tile-content-inner { padding: 1.5rem; }
+
+    .tile-step1 .tile-header { background: linear-gradient(135deg, #0284c7, #0ea5e9); }
+    .tile-step2 .tile-header { background: linear-gradient(135deg, #7c3aed, #8b5cf6); }
+    .tile-step3 .tile-header { background: linear-gradient(135deg, #059669, #10b981); }
+    .tile-step4 .tile-header { background: linear-gradient(135deg, #d97706, #f59e0b); }
+    .tile-bonus .tile-header { background: linear-gradient(135deg, #4f46e5, #6366f1); }
+
+    h3 { font-family: 'Quicksand', sans-serif; font-size: 1.1rem; margin-bottom: 0.8rem; color: var(--text-dark); }
+    h4 { font-family: 'Quicksand', sans-serif; font-size: 1rem; margin-bottom: 0.6rem; color: var(--text-dark); }
+    p { margin-bottom: 0.8rem; color: #555; font-size: 0.95rem; }
+
+    /* STEP BOX */
+    .step-box { background: linear-gradient(135deg, #f8f9fa, #fff); border-radius: 12px; padding: 1.4rem; margin: 1rem 0; border-left: 4px solid var(--step1); }
+    .step-box.step2 { border-left-color: var(--step2); }
+    .step-box.step3 { border-left-color: var(--step3); }
+    .step-box.step4 { border-left-color: var(--step4); }
+    .steps-list { margin: 0.8rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .step-item { display: flex; gap: 0.7rem; align-items: flex-start; }
+    .step-num-circle { width: 22px; height: 22px; min-width: 22px; border-radius: 50%; background: var(--step1); color: white; font-size: 0.7rem; font-weight: 800; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+    .step-item-content { font-size: 0.92rem; color: #444; }
+
+    .plusvalue { background: linear-gradient(135deg, #d1fae5, #a7f3d0); padding: 0.9rem; border-radius: 8px; margin-top: 0.8rem; }
+    .plusvalue h5 { color: #065f46; font-size: 0.85rem; margin-bottom: 0.3rem; display: flex; align-items: center; gap: 0.3rem; }
+    .plusvalue p { color: #065f46; font-size: 0.85rem; margin: 0; }
+
+    .warning-box { background: linear-gradient(135deg, #fffbeb, #fff); border: 1px solid #fbbf24; border-radius: 10px; padding: 0.9rem 1rem; margin: 0.8rem 0; display: flex; align-items: flex-start; gap: 0.7rem; }
+    .warning-box .wi { font-size: 1.3rem; flex-shrink: 0; }
+    .warning-box p { margin: 0; font-size: 0.88rem; color: #92400e; }
+
+    .tip-box { background: linear-gradient(135deg, #f5f3ff, #ede9fe); border: 1px solid #a78bfa; border-radius: 10px; padding: 0.9rem 1rem; margin: 0.8rem 0; display: flex; align-items: flex-start; gap: 0.7rem; }
+    .tip-box .ti { font-size: 1.3rem; flex-shrink: 0; }
+    .tip-box p { margin: 0; font-size: 0.88rem; color: #4c1d95; }
+
+    .key-principle { background: linear-gradient(135deg, #1e293b, #334155); color: white; padding: 1.3rem; border-radius: 12px; text-align: center; margin: 1.2rem 0; }
+    .key-principle .pi { font-size: 1.8rem; margin-bottom: 0.4rem; }
+    .key-principle h3 { color: white; font-size: 1rem; margin-bottom: 0.4rem; }
+    .key-principle p { color: rgba(255,255,255,0.88); margin: 0; font-size: 0.9rem; }
+
+    /* TABLEAUX */
+    .corr-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.88rem; }
+    .corr-table th { background: linear-gradient(135deg, #1e293b, #334155); color: white; padding: 0.7rem 1rem; text-align: left; font-family: 'Quicksand', sans-serif; }
+    .corr-table td { padding: 0.65rem 1rem; border-bottom: 1px solid #e2e8f0; vertical-align: top; }
+    .corr-table tr:nth-child(even) td { background: #f8fafc; }
+    .corr-table tr:hover td { background: #f0f9ff; }
+
+    /* RÉSULTAT CALCUL */
+    .calc-result { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #3b82f6; border-radius: 10px; padding: 0.9rem 1.2rem; margin: 0.7rem 0; font-family: 'Fira Code', monospace; font-size: 0.9rem; color: #1d4ed8; }
+    .calc-result .label { font-family: 'Nunito', sans-serif; font-size: 0.8rem; color: #64748b; margin-bottom: 0.2rem; font-style: italic; }
+    .calc-result strong { font-size: 1.05rem; }
+
+    /* DIAGRAMME BLOCS */
+    .diagram-wrapper { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 1.4rem; margin: 1rem 0; overflow-x: auto; }
+    .diagram-grid { display: grid; grid-template-columns: 140px 1fr 1fr 80px; gap: 0.6rem; align-items: center; font-size: 0.82rem; }
+    .diag-col { display: flex; flex-direction: column; gap: 0.5rem; align-items: center; }
+    .diag-bloc { background: white; border: 1.5px solid #94a3b8; border-radius: 8px; padding: 0.5rem 0.7rem; text-align: center; font-size: 0.78rem; font-weight: 700; min-width: 110px; }
+    .diag-bloc.answer { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border-color: #10b981; color: #065f46; }
+    .diag-bloc.ext { background: #f1f5f9; border-radius: 50px; border-color: #64748b; }
+    .diag-arrow { color: #64748b; font-size: 1.1rem; text-align: center; }
+    .legend-box { background: white; border: 1.5px solid #e2e8f0; border-radius: 10px; padding: 0.8rem 1.2rem; margin-top: 0.5rem; font-size: 0.8rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+    .leg-info { display: inline-block; width: 30px; height: 3px; background: #1e293b; }
+    .leg-energy { display: inline-block; width: 30px; height: 3px; background: #f59e0b; border-top: 3px dashed #f59e0b; }
+
+    /* PROGRAMME BLOCS */
+    .prog-container { background: #1e293b; border-radius: 14px; padding: 1.2rem; margin: 1rem 0; }
+    .prog-block { border-radius: 8px; padding: 0.45rem 1rem; margin: 0.2rem 0; font-family: 'Fira Code', monospace; font-size: 0.8rem; color: white; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+    .prog-block.start { background: #1d7fb0; font-size: 0.9rem; }
+    .prog-block.repeat { background: #d97706; }
+    .prog-block.read { background: #0ea5e9; }
+    .prog-block.condition { background: #f59e0b; }
+    .prog-block.action { background: #0284c7; }
+    .prog-block.answer { background: #059669; border: 2px solid #34d399; }
+    .prog-block.sinon { background: #64748b; }
+    .prog-block.indent1 { margin-left: 1.5rem; }
+    .prog-block.indent2 { margin-left: 3rem; }
+    .prog-block.indent3 { margin-left: 4.5rem; }
+    .prog-block.indent4 { margin-left: 6rem; }
+    .prog-block .answer-badge { background: rgba(255,255,255,0.3); border-radius: 6px; padding: 0.1rem 0.4rem; font-size: 0.68rem; white-space: nowrap; }
+
+    /* MATERIAU COMPARISON */
+    .mat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    @media (max-width: 600px) { .mat-grid { grid-template-columns: 1fr; } }
+    .mat-card { border-radius: 14px; padding: 1.2rem; box-shadow: var(--shadow); }
+    .mat-card.alu { background: linear-gradient(135deg, #eff6ff, #dbeafe); border: 2px solid #3b82f6; }
+    .mat-card.carbone { background: linear-gradient(135deg, #fdf4ff, #f3e8ff); border: 2px solid #a855f7; }
+    .mat-card h4 { margin-bottom: 0.7rem; }
+    .mat-card.alu h4 { color: #1d4ed8; }
+    .mat-card.carbone h4 { color: #7c3aed; }
+    .mat-row { display: flex; justify-content: space-between; font-size: 0.83rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(0,0,0,0.07); }
+    .mat-row:last-child { border-bottom: none; }
+    .mat-row .label { color: #64748b; }
+    .mat-row .val { font-family: 'Fira Code', monospace; font-weight: 700; }
+    .mat-card.alu .val { color: #1d4ed8; }
+    .mat-card.carbone .val { color: #7c3aed; }
+    .mat-winner { background: linear-gradient(135deg, #d1fae5, #a7f3d0); border: 2px solid #10b981; border-radius: 12px; padding: 1rem 1.4rem; margin-top: 1rem; display: flex; align-items: center; gap: 0.8rem; }
+    .mat-winner .trophy { font-size: 2rem; }
+    .mat-winner h4 { color: #065f46; margin-bottom: 0.2rem; }
+    .mat-winner p { color: #065f46; font-size: 0.85rem; margin: 0; }
+
+    /* BADGE */
+    .badge-oui { display: inline-block; background: #d1fae5; color: #065f46; padding: 0.2rem 0.6rem; border-radius: 20px; font-size: 0.75rem; font-weight: 800; border: 1px solid #6ee7b7; }
+
+    /* FOOTER */
+    footer { text-align: center; padding: 2rem; margin-top: 1rem; }
+    .footer-main { color: #94a3b8; font-size: 0.88rem; margin-bottom: 1rem; }
+    .footer-credit { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; background: linear-gradient(135deg, #1e293b, #334155); color: #fff; border-radius: 25px; font-size: 0.82rem; font-weight: 600; }
+    .footer-credit .ai-badge { background: linear-gradient(135deg, var(--step1), var(--bonus)); padding: 0.15rem 0.45rem; border-radius: 10px; font-size: 0.68rem; }
+
+    @media (max-width: 600px) {
+      .title-badge { font-size: 1.4rem; }
+      .title-text { font-size: 1.2rem; }
+      .container { padding: 1rem; }
+      .tile-header { padding: 1rem; font-size: 0.95rem; }
+      .tile-content-inner { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="title-wrapper">
+      <span class="title-badge">🌊 CORRIGÉ</span>
+      <span class="title-text">Nettoyeur des mers</span>
+    </div>
+    <p class="subtitle">✨ Technologie · 25 points · 30 minutes · Robot collecteur de déchets autonome</p>
+    <div class="parcours-overview">
+      <span class="parcours-step" style="background:var(--step1)">Q1 – Fonction d'usage (4 pts)</span>
+      <span class="parcours-step" style="background:var(--step2)">Q2 – Diagramme de blocs (6 pts)</span>
+      <span class="parcours-step" style="background:var(--step3)">Q3 – Programme (8 pts)</span>
+      <span class="parcours-step" style="background:var(--step4)">Q4 – Matériaux (7 pts)</span>
+    </div>
+  </header>
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    <h2>💡 Contexte du sujet</h2>
+    <p>De plus en plus de déchets flottent en mer, polluent les eaux et intoxiquent les animaux. L'étude porte sur un <strong>robot collecteur de déchets se déplaçant de façon autonome sur l'eau</strong>, propulsé par deux hélices couplées à des moteurs électriques, géré par une interface programmable et alimenté par une batterie.</p>
+    <p>Ce corrigé détaille les réponses attendues pour chacune des 4 questions avec justifications, schémas et points de vigilance.</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="tile tile-step1">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>🎯</span>
+        <span class="step-num">Question 1 — 4 pts</span>
+        <span>Fonction d'usage et importance du recyclage</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="step-box">
+          <h4>🤖 Fonction d'usage du système</h4>
+          <div class="key-principle">
+            <div class="pi">🌊</div>
+            <h3>Réponse attendue</h3>
+            <p>Collecter les déchets en surface de l'eau en se déplaçant de façon autonome.</p>
+          </div>
+          <div class="plusvalue">
+            <h5>✨ Méthode</h5>
+            <p>La fonction d'usage décrit ce que fait le système (verbe d'action + complément + contexte). Elle doit être courte et précise.</p>
+          </div>
+        </div>
+
+        <div class="step-box step2">
+          <h4>♻️ Importance de recycler les déchets collectés — 3 éléments</h4>
+          <p>Les trois éléments sont directement tirés du document introductif :</p>
+          <div class="steps-list">
+            <div class="step-item">
+              <span class="step-num-circle">1</span>
+              <div class="step-item-content"><strong>Économiser des ressources naturelles non renouvelables</strong> (pétrole, aluminium…)</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num-circle">2</span>
+              <div class="step-item-content"><strong>Limiter les émissions de gaz à effet de serre</strong></div>
+            </div>
+            <div class="step-item">
+              <span class="step-num-circle">3</span>
+              <div class="step-item-content"><strong>Préserver la faune et la flore subaquatiques</strong></div>
+            </div>
+          </div>
+          <div class="warning-box">
+            <span class="wi">⚠️</span>
+            <p>Les 3 éléments doivent être des informations du document. Ne pas inventer d'autres arguments non cités dans le texte.</p>
+          </div>
+          <div class="plusvalue">
+            <h5>✨ Astuce</h5>
+            <p>Relire le texte introductif ligne par ligne : les trois éléments y sont listés explicitement.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="tile tile-step2">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>🔧</span>
+        <span class="step-num">Question 2 — 6 pts</span>
+        <span>Compléter le diagramme de blocs internes</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="tip-box">
+          <span class="ti">📖</span>
+          <p><strong>Termes à placer :</strong> interface programmable · capteur de mesure de courant · capteur de luminosité · batterie · moteurs électriques · hélices. Les indices se trouvent dans le Document 1 (principe de fonctionnement).</p>
+        </div>
+
+        <div class="step-box step2">
+          <h4>✅ Diagramme complété — blocs en vert = réponses</h4>
+
+          <!-- Représentation textuelle du diagramme -->
+          <div class="diagram-wrapper">
+            <table class="corr-table">
+              <thead>
+                <tr><th>Entrée extérieure</th><th>Composant interne</th><th>Rôle</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Obstacles</td><td>Détecteur d'obstacle</td><td>Détecte les obstacles → information → interface programmable</td></tr>
+                <tr><td>Utilisateur</td><td>Module radio</td><td>Communication bidirectionnelle avec l'interface programmable</td></tr>
+                <tr><td>Déchets</td><td><span class="badge-oui">✅ Capteur de mesure de courant</span></td><td>Estime la quantité de déchets collectés via le courant moteur</td></tr>
+                <tr><td>Intensité lumineuse</td><td><span class="badge-oui">✅ Capteur de luminosité</span></td><td>Mesure l'intensité lumineuse → déclenche retour à la base si &lt; 50 lux</td></tr>
+                <tr><td>Énergie</td><td><span class="badge-oui">✅ Batterie</span></td><td>Stocke l'énergie électrique, alimente le module de puissance</td></tr>
+                <tr><td>—</td><td><span class="badge-oui">✅ Interface programmable</span></td><td>Gère tous les flux d'information et de puissance</td></tr>
+                <tr><td>—</td><td><span class="badge-oui">✅ Moteurs électriques</span></td><td>Convertissent l'énergie électrique en mouvement, alimentés par le module de puissance</td></tr>
+                <tr><td>— (vers Eau)</td><td><span class="badge-oui">✅ Hélices</span></td><td>Transmettent le mouvement pour déplacer le robot sur l'eau</td></tr>
+              </tbody>
+            </table>
+            <div class="legend-box">
+              <div class="legend-item"><span class="leg-info"></span> Flux d'information (trait plein)</div>
+              <div class="legend-item"><span style="display:inline-block;width:30px;border-top:3px dashed #f59e0b;"></span> Flux d'énergie (trait pointillé)</div>
+            </div>
+          </div>
+
+          <div class="steps-list" style="margin-top:1rem">
+            <div class="step-item">
+              <span class="step-num-circle" style="background:var(--step2)">💡</span>
+              <div class="step-item-content"><strong>Capteur de mesure de courant</strong> : les déchets alourdissent le robot → les moteurs consomment plus de courant → le capteur mesure cette augmentation → envoie l'info à l'interface programmable.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num-circle" style="background:var(--step2)">💡</span>
+              <div class="step-item-content"><strong>Capteur de luminosité</strong> : mesure l'intensité lumineuse → si trop faible (&lt; 50 lux), déclenche un retour à la base automatique.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num-circle" style="background:var(--step2)">💡</span>
+              <div class="step-item-content"><strong>Batterie → Module de puissance → Moteurs électriques → Hélices</strong> : c'est la chaîne d'énergie complète du robot.</div>
+            </div>
+          </div>
+
+          <div class="plusvalue">
+            <h5>✨ Méthode pour lire le diagramme</h5>
+            <p>Partir des éléments extérieurs (Déchets, Intensité lumineuse, Énergie) et remonter la chaîne vers l'intérieur de la machine. Chaque bloc reçoit des données (→ info) ou de l'énergie (⇢ énergie).</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="tile tile-step3">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>💻</span>
+        <span class="step-num">Question 3 — 8 pts</span>
+        <span>Compléter le programme « retour à la base »</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="tip-box">
+          <span class="ti">📖</span>
+          <p><strong>Algorithme du Document 2 :</strong> Si courant &gt; 80 A → DEL allumées + retour base + message « Vider les déchets ». Sinon si luminosité &lt; 50 lux → DEL allumées + retour base + message « Intensité lumineuse insuffisante ». Sinon → cycle déplacement.</p>
+        </div>
+
+        <h4 style="margin-top:0.5rem; margin-bottom:0.5rem">✅ Programme complété — cases réponses en vert</h4>
+        <div class="prog-container">
+          <div class="prog-block start">🟦 Départ</div>
+          <div class="prog-block repeat indent1">🔁 répéter indéfiniment</div>
+          <div class="prog-block read indent2">📥 mettre VarA ← valeur broche Analogique <strong>Capteur_Courant</strong></div>
+          <div class="prog-block read indent2">📥 mettre VarB ← valeur broche Analogique <strong>Capteur_Lumiere</strong></div>
+
+          <div class="prog-block condition indent2">SI <strong style="background:rgba(255,255,255,0.25);padding:0 6px;border-radius:4px">VarA</strong> &gt; 80 ALORS <span class="answer-badge">✅ Réponse 1 : VarA</span></div>
+          <div class="prog-block action indent3">💡 Activer Signal Lumineux</div>
+          <div class="prog-block answer indent3">🏠 aller à <strong>Base</strong> <span class="answer-badge">✅ Réponse 2 : Base</span></div>
+          <div class="prog-block answer indent3">📢 envoyer à tous : <strong>« Vider les déchets »</strong> <span class="answer-badge">✅ Réponse 3</span></div>
+
+          <div class="prog-block sinon indent2">SINON</div>
+          <div class="prog-block condition indent3">SI VarB &lt; <strong style="background:rgba(255,255,255,0.25);padding:0 6px;border-radius:4px">50</strong> ALORS <span class="answer-badge">✅ Réponse 4 : 50</span></div>
+          <div class="prog-block answer indent4">💡 <strong>Activer</strong> Signal Lumineux <span class="answer-badge">✅ Réponse 5 : Activer</span></div>
+          <div class="prog-block action indent4">🏠 aller à Base</div>
+          <div class="prog-block answer indent4">📢 envoyer à tous : <strong>« Intensité lumineuse insuffisante »</strong> <span class="answer-badge">✅ Réponse 6</span></div>
+
+          <div class="prog-block sinon indent3">SINON</div>
+          <div class="prog-block answer indent4">🚤 <strong>Déplacement</strong> <span class="answer-badge">✅ Réponse 7 : Déplacement</span></div>
+        </div>
+
+        <div class="step-box step3" style="margin-top:1rem">
+          <h4>📋 Récapitulatif des 7 réponses clés</h4>
+          <table class="corr-table">
+            <thead><tr><th>#</th><th>Case à compléter</th><th>Réponse</th><th>Justification</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>SI ___ &gt; 80</td><td><strong>VarA</strong></td><td>VarA stocke la valeur du capteur de courant</td></tr>
+              <tr><td>2</td><td>aller à ___</td><td><strong>Base</strong></td><td>Le robot doit rentrer à la base si réservoir plein</td></tr>
+              <tr><td>3</td><td>envoyer à tous ___</td><td><strong>« Vider les déchets »</strong></td><td>Message d'alerte correspondant au Document 2</td></tr>
+              <tr><td>4</td><td>VarB &lt; ___</td><td><strong>50</strong></td><td>Seuil de luminosité : 50 lux (Document 2)</td></tr>
+              <tr><td>5</td><td>___ Signal Lumineux</td><td><strong>Activer</strong></td><td>Même action que dans le 1er cas</td></tr>
+              <tr><td>6</td><td>envoyer à tous ___</td><td><strong>« Intensité lumineuse insuffisante »</strong></td><td>Message correspondant au cas de faible luminosité</td></tr>
+              <tr><td>7</td><td>sinon (dernier)</td><td><strong>Déplacement</strong></td><td>Si aucune condition de retour → le robot continue sa mission</td></tr>
+            </tbody>
+          </table>
+          <div class="warning-box">
+            <span class="wi">⚠️</span>
+            <p>La structure est une double conditionnelle imbriquée (SI / SINON SI / SINON). Le « Déplacement » n'est déclenché que si les deux conditions de retour sont fausses.</p>
+          </div>
+          <div class="plusvalue">
+            <h5>✨ Logique du programme</h5>
+            <p>Le programme lit en boucle deux capteurs (courant = quantité déchets ; luminosité = conditions de travail). Deux conditions déclenchent un retour à la base. Dans tous les autres cas, le robot continue son déplacement autonome.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="tile tile-step4">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>⚗️</span>
+        <span class="step-num">Question 4 — 7 pts</span>
+        <span>Choix du matériau de la coque</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+
+        <div class="tip-box">
+          <span class="ti">📐</span>
+          <p><strong>Formule :</strong> <code>Masse (g) = Volume (cm³) × Masse volumique (g/cm³)</code> · Puis : <code>Émission GES (g) = Masse (kg) × Émission par kg</code></p>
+        </div>
+
+        <div class="step-box step4">
+          <h4>🔢 Calculs détaillés</h4>
+
+          <div class="mat-grid">
+            <div class="mat-card alu">
+              <h4>🔵 Aluminium recyclé</h4>
+              <div class="mat-row"><span class="label">Volume</span><span class="val">2 500 cm³</span></div>
+              <div class="mat-row"><span class="label">Masse volumique</span><span class="val">2,7 g/cm³</span></div>
+              <div class="mat-row"><span class="label">Calcul masse</span><span class="val">2 500 × 2,7</span></div>
+              <div class="mat-row"><span class="label">Masse</span><span class="val">6 750 g = <strong>6,750 kg</strong></span></div>
+              <div class="mat-row"><span class="label">GES / kg</span><span class="val">560 g</span></div>
+              <div class="mat-row"><span class="label">Calcul GES</span><span class="val">6,750 × 560</span></div>
+              <div class="mat-row"><span class="label">Émission GES</span><span class="val"><strong>3 780 g</strong></span></div>
+            </div>
+            <div class="mat-card carbone">
+              <h4>🟣 Composite fibre de carbone</h4>
+              <div class="mat-row"><span class="label">Volume</span><span class="val">1 800 cm³</span></div>
+              <div class="mat-row"><span class="label">Masse volumique</span><span class="val">1,7 g/cm³</span></div>
+              <div class="mat-row"><span class="label">Calcul masse</span><span class="val">1 800 × 1,7</span></div>
+              <div class="mat-row"><span class="label">Masse</span><span class="val">3 060 g = <strong>3,060 kg</strong></span></div>
+              <div class="mat-row"><span class="label">GES / kg</span><span class="val">2 600 g</span></div>
+              <div class="mat-row"><span class="label">Calcul GES</span><span class="val">3,060 × 2 600</span></div>
+              <div class="mat-row"><span class="label">Émission GES</span><span class="val"><strong>7 956 g</strong></span></div>
+            </div>
+          </div>
+
+          <div class="mat-winner">
+            <div class="trophy">🏆</div>
+            <div>
+              <h4>Matériau choisi : Aluminium recyclé</h4>
+              <p>L'aluminium recyclé émet <strong>3 780 g</strong> de GES contre <strong>7 956 g</strong> pour la fibre de carbone. Son émission est plus de deux fois inférieure. Choisir l'aluminium recyclé permet de <strong>limiter l'impact environnemental</strong> car c'est le matériau avec la plus faible émission de gaz à effet de serre lors du cycle de vie de la coque.</p>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <span class="wi">⚠️</span>
+            <p>Attention à l'unité : la masse est d'abord calculée en grammes, puis convertie en kg pour l'étape suivante (÷ 1 000). Bien présenter le détail du calcul et le résultat séparément comme demandé dans le tableau.</p>
+          </div>
+          <div class="plusvalue">
+            <h5>✨ Argument clé</h5>
+            <p>Même si la fibre de carbone est plus légère (3,06 kg vs 6,75 kg), son émission de GES par kg est tellement élevée (2 600 g/kg) qu'au total, elle pollue bien davantage. C'est un excellent exemple où légèreté ≠ écologie.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- BONUS -->
+  <div class="tile tile-bonus">
+    <div class="tile-header" onclick="toggleTile(this)">
+      <div class="title-group">
+        <span>🌟</span>
+        <span class="step-num">Bonus</span>
+        <span>Barème indicatif et conseils</span>
+      </div>
+      <span class="arrow">▼</span>
+    </div>
+    <div class="tile-content">
+      <div class="tile-content-inner">
+        <table class="corr-table">
+          <thead><tr><th>Question</th><th>Compétences évaluées</th><th>Points</th></tr></thead>
+          <tbody>
+            <tr><td>Q1 – Fonction d'usage + recyclage</td><td>Identifier la fonction, argumenter avec le document</td><td>4 pts</td></tr>
+            <tr><td>Q2 – Diagramme de blocs</td><td>Lire et compléter une architecture système</td><td>6 pts</td></tr>
+            <tr><td>Q3 – Programme retour base</td><td>Lire un algorithme, compléter un programme</td><td>8 pts</td></tr>
+            <tr><td>Q4 – Choix matériau</td><td>Calculer, comparer, argumenter un choix technique</td><td>7 pts</td></tr>
+            <tr><td><strong>Total</strong></td><td></td><td><strong>25 pts / 30 min</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="key-principle">
+          <div class="pi">🔑</div>
+          <h3>Clé de réussite</h3>
+          <p>Toujours s'appuyer sur les documents. Pour les calculs, bien présenter le détail (formule × valeurs = résultat) et préciser les unités. Pour le programme, lire l'algorithme mot à mot avant de compléter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p class="footer-main">Corrigé pédagogique — Technologie 3ᵉ — Robot nettoyeur des mers (22GENSCMEAG2C)</p>
+    <div class="footer-credit">
+      <span class="ai-badge">✨ Créé avec une IA générative</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+  function toggleTile(header) {
+    const tile = header.parentElement;
+    tile.classList.toggle('open');
+  }
+</script>
+</body>
+</html>
